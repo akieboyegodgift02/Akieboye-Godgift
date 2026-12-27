@@ -8,13 +8,13 @@ Open to paid **backend, fintech, or security engineering internships**.
 
 ## Featured Projects
 
-### [ledger](https://github.com/akieboyegodgift02/ledger) — Wallet & Payment Ledger API
+### [ledger](https://github.com/akieboyegodgift02/ledger) — Wallet & Payment Ledger API · [Live Demo](https://ledger-beige-alpha.vercel.app)
 `TypeScript` · `Fastify` · `PostgreSQL` · `Argon2` · `JWT`
 - True **double-entry accounting** with immutable `ledger_entries` summing to zero and `BigInt` balance derivation.
 - **Two-layer idempotency** (in-transaction lookup + PostgreSQL `23505` unique-constraint fallback) on deposits and transfers.
 - Ordered `SELECT ... FOR UPDATE` row locking to prevent double-spending and deadlocks, plus a PostgreSQL **transactional outbox worker** using `FOR UPDATE SKIP LOCKED`.
 
-### [fintech-wallet-api](https://github.com/akieboyegodgift02/fintech-wallet-api) — Concurrency-Safe Digital Wallet API
+### [fintech-wallet-api](https://github.com/akieboyegodgift02/fintech-wallet-api) — Concurrency-Safe Digital Wallet API · [Live Swagger Docs](https://fintech-wallet-api-three.vercel.app/api/docs)
 `TypeScript` · `NestJS` · `PostgreSQL` · `TypeORM` · `Swagger` · `Jest`
 - Atomic deposits and P2P transfers with pessimistic row locking, deterministic lock ordering, retry on `40P01`/`40001`, whole-cent math, and DB `CHECK` constraints.
 - Correlated `DEBIT`/`CREDIT` ledger records with `correlationId` + `balanceAfter` snapshots, `GET /wallet` & paginated `GET /wallet/transactions`, and Swagger UI (`/api/docs`).
